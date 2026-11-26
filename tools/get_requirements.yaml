@@ -1,0 +1,65 @@
+identity:
+  name: get_requirements
+  author: adapterspot
+  label:
+    en_US: Get Power Supply Requirements
+description:
+  human:
+    en_US: Turn known ratings (at least two of voltage, current and power) into the requirements a replacement power supply must meet. Free, does not use label reads.
+  llm: Given at least two of DC output voltage (V), current (A) and power (W), and optionally the connector and polarity, returns what a replacement power supply must meet (exact voltage, minimum current and power, connector, polarity) with plain-English rules. The missing third value is calculated. Use it when the user already knows the ratings and has no photo. Free, does not use the label read quota.
+parameters:
+  - name: voltage
+    type: number
+    required: false
+    label:
+      en_US: Voltage (V)
+    human_description:
+      en_US: DC output voltage, e.g. 12
+    llm_description: DC output voltage in volts, e.g. 12
+    form: llm
+  - name: current
+    type: number
+    required: false
+    label:
+      en_US: Current (A)
+    human_description:
+      en_US: Output current, e.g. 5
+    llm_description: Output current in amperes, e.g. 5
+    form: llm
+  - name: power
+    type: number
+    required: false
+    label:
+      en_US: Power (W)
+    human_description:
+      en_US: Output power, e.g. 60
+    llm_description: Output power in watts, e.g. 60
+    form: llm
+  - name: connector
+    type: string
+    required: false
+    label:
+      en_US: Connector
+    human_description:
+      en_US: Plug size like 5.5x2.1, or usbc
+    llm_description: Connector as plug size text like 5.5x2.1 or 5.5x2.5 mm, or usbc for USB-C. Leave empty if unknown.
+    form: llm
+  - name: polarity
+    type: select
+    required: false
+    options:
+      - value: center_positive
+        label:
+          en_US: Center positive
+      - value: center_negative
+        label:
+          en_US: Center negative
+    label:
+      en_US: Polarity
+    human_description:
+      en_US: Polarity of the barrel plug, if known.
+    llm_description: center_positive or center_negative, only if known.
+    form: llm
+extra:
+  python:
+    source: tools/get_requirements.py

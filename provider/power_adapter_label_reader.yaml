@@ -1,0 +1,28 @@
+identity:
+  author: adapterspot
+  name: power_adapter_label_reader
+  label:
+    en_US: Power Adapter Label Reader
+  description:
+    en_US: Read power adapter labels from a photo and get the requirements for a replacement power supply.
+  icon: icon.svg
+  tags:
+    - image
+    - utilities
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: API key
+    placeholder:
+      en_US: Your AdapterSpot API key
+    help:
+      en_US: Get a free key (10 label reads per month) by e-mail
+    url: https://adapterspot.com/en/api/#key
+tools:
+  - tools/read_label.yaml
+  - tools/get_requirements.yaml
+extra:
+  python:
+    source: provider/power_adapter_label_reader.py

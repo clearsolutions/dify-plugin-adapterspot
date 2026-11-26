@@ -1,0 +1,41 @@
+identity:
+  name: read_label
+  author: adapterspot
+  label:
+    en_US: Read Power Adapter Label
+description:
+  human:
+    en_US: Read the output voltage, current, wattage, connector and polarity from a photo of a power adapter label (or the rating plate of a device), and get what a replacement power supply must meet.
+  llm: Reads a photo of a power adapter label or device rating plate and returns the DC output voltage (V), current (A), power (W), connector and polarity as JSON, plus a requirements object with plain-English rules for choosing a replacement power supply. Use it when the user shares a photo of a power supply, charger or device label and asks what it outputs or which power supply they need. Uses one label read from the monthly quota.
+parameters:
+  - name: image
+    type: file
+    required: true
+    label:
+      en_US: Label photo
+    human_description:
+      en_US: Photo of the power adapter label or the device rating plate (JPEG, PNG or WebP, under about 3.7 MB).
+    llm_description: The photo of the power adapter label or device rating plate.
+    form: llm
+  - name: lang
+    type: select
+    required: false
+    default: en
+    options:
+      - value: en
+        label:
+          en_US: English
+      - value: nl
+        label:
+          en_US: Dutch
+      - value: fr
+        label:
+          en_US: French
+    label:
+      en_US: Note language
+    human_description:
+      en_US: Language of the short note in the result.
+    form: form
+extra:
+  python:
+    source: tools/read_label.py
